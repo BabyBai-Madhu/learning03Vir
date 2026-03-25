@@ -1,0 +1,60 @@
+
+Automate bitbucket REST api's calls
+
+1) Bitbucket Cloud API'S(Hosted on bitbucket.org) - Not using
+     - Base Url : https://api.bitbucket.org/2.0/
+
+2) Bitbucket Data-Center REST API'S(on-prem)
+    - Base Url : your company domain (eg:https://bitbucketone-clustr0.madhu.net)
+    - Full url-create branch (eg: https://bitbucketone-clustr0.madhu.net/rest/branch-utils/1.0/projects/{project-name}/repo/{repo-slug}/branches
+
+        - project-name : your main project domain(BabyBai-Madhu)
+        - repo-slug : repo name(InterviewAfterQb)
+        eg: https://github.com/BabyBai-Madhu/InterviewAfterQb
+
+
+ 2 ways we can access bitbucket REST API'S
+ -----------------------------------------
+
+ 1. Basic Auth using username/pass or username/httpsAccessToken
+
+    - POST URL :https://bitbucketone-clustr0.madhu.net/rest/branch-utils/1.0/projects/{project-name}/repo/{repo-slug}/branches
+       - Body json:
+             {
+               "name":"feature/testing_branch",      # new branch
+               "startPoint":"refs/heads/develop"     # from which branch
+             }
+       - Auth- Baic auth : username and pass
+
+
+ 2. Http access token from your bitbucket account console(goto->profile->manageAccess-http access token)
+
+    - GET API's - http access token with READ permission(while generating token in console select READ permission)
+    - POST API'S -  http access token with WRITE permission
+
+    - Create branch in bruno/postman by directly calling bitbucket REST POST api
+       - POST URL :https://bitbucketone-clustr0.madhu.net/rest/branch-utils/1.0/projects/{project-name}/repo/{repo-slug}/branches
+       - Body json:
+             {
+               "name":"feature/testing_branch",      # new branch
+               "startPoint":"refs/heads/develop"     # from which branch
+             }
+       - Auth-Bearer token : http access token with WRITE permission(you generate in ur bitbucket account)
+
+
+
+
+- Clone repo - yes, there is REST endpoint(GET)
+- create feature branch - Yes(POST)
+- commit - No
+- Push - No
+- PR craetion - Yes(POST)
+
+Scenario:01 (all changes will be in src repo and just call target repo and bitbucket REST API'S)
+-------------------------------------------------------------------------------------------------
+Read files in source repo and convert it into .xml/.md files then push into target repo.
+
+1. read files and convert
+2. create new branch using REST api in (src repo)
+3. fetch latest commit from src repo and do commit/push into target repo using git cmd's (commit/push pls use local path not bitbucket actual url bcz commit and push will happen from local only)
+4. PR creation in target repo(src repo)
