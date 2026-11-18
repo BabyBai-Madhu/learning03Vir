@@ -16,7 +16,7 @@ Automate bitbucket REST api's calls
  2 ways we can access bitbucket REST API'S
  -----------------------------------------
 
- 1. Basic Auth using username/pass or username/httpsAccessToken
+ 1. Basic Auth using username/pass or username/httpsAccessToken --its
 
     - POST URL :https://bitbucketone-clustr0.madhu.net/rest/branch-utils/1.0/projects/{project-name}/repo/{repo-slug}/branches
        - Body json:
@@ -24,7 +24,8 @@ Automate bitbucket REST api's calls
                "name":"feature/testing_branch",      # new branch
                "startPoint":"refs/heads/develop"     # from which branch
              }
-       - Auth- Baic auth : username and pass
+       - Auth- Baic auth : username and pass not adfs token"
+       - For sso login need ADFS token based on client and resourceId for FunID
 
 
  2. Http access token from your bitbucket account console(goto->profile->manageAccess-http access token)
@@ -46,15 +47,21 @@ Automate bitbucket REST api's calls
 
 - Clone repo - yes, there is REST endpoint(GET)
 - create feature branch - Yes(POST)
-- commit - No
-- Push - No
+- commit - yes
+- Push - yes
 - PR craetion - Yes(POST)
 
 Scenario:01 (all changes will be in src repo and just call target repo and bitbucket REST API'S)
 -------------------------------------------------------------------------------------------------
 Read files in source repo and convert it into .xml/.md files then push into target repo.
 
-1. read files and convert
+1. read labled confluence files and convert it into .md files including .images. and store in one folder/s3
 2. create new branch using REST api in (src repo)
 3. fetch latest commit from src repo and do commit/push into target repo using git cmd's (commit/push pls use local path not bitbucket actual url bcz commit and push will happen from local only)
 4. PR creation in target repo(src repo)
+
+UI
+------
+1) Give master URL based utilities like AU, CSU, pcu where it has multiple confluenec files with labled and not labled(logic will internally crawls only labled files using confluence query alg)
+2) Review api - count how many labled, not labled, total, PR reviewr, new file, new upadte.
+3) Publish - actual work from crawling to PR creation
