@@ -1,0 +1,46 @@
+The goal of the Kkkkkeb--Hubbbbb project is to provide a platform where users can
+chat with an AI model. The AI model gives responses related to the
+documents present in  Confluences, swagger and DB.
+
+Technologies : Python, SonarCube, AWS, opensearch(vector based) db from AWS.
+
+ingestion
+1) Read confluence pages based on version like v1,v2, last updated time, pageId.
+2) Convert above files into .md file(markdown format)
+3) split above .md file into sections like heading, title,,description,etc
+4) add metadata for above section/small chunks
+4) add embedding(azure open AI) and indexing in opensearch---- create vector embedding for each chunks and store in db like docId fo reach chunk
+Retrive : AI chatGpt
+5) write a  prompt(chatGpt4.*) to retrieve data from db based on RAG model to avoid hallucinations
+6)   Get response based on prompt and chunk in chatgpt
+
+Opensearch DB : present in aws
+--------------------------------
+1) Create index  using aws opensearch_endpoint.
+- url = opensearch-endpoint/index-name
+     request - url, aws auth, index_config
+
+- index_config
+-------------
+Define setting and mapping for index while creating the index.
+1) create index with index_config
+eg : index_config={
+        "settings" :{
+           "index":{
+              "number_of_replicas":0
+          }
+       },
+       "mapping":{
+
+              },
+       "metadata"{
+           "heading":{},
+           "page_url":{},
+           "page_source":{}
+           "image_metadata":{}
+           etc...
+       }
+
+
+
+
