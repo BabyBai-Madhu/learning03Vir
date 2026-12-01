@@ -1,0 +1,72 @@
+EC2 (Elastic compute cloud) - Part of infra deployment/ cluster -> gateway service by default when we create an infra.
+-------------------------------------------------------------------
+- EC2 is one of the service of AWS
+- It provides VM'S on cloud to deploy the app's
+- offers -> OS, multiple instances, flexibility, auto scaling etc.
+- you can install an operating system, Java, Python, Docker, databases and other software on an EC2 instance/vms.
+
+      -It contains load balancer, target groups, autoscaling group, etc
+      - In load balancer - we can check the available ip address to deploy app(space)- based on zones
+      - In Target group - ALB, NLB, IP , Port, Http/Https, health check
+      - ALb - farward target group , and above step info's
+
+  - Infra part - It has, route53, ALB,NLB,Role, certificate, IAM,S3,VPCEndpoints, NatGateway, EcsUtil,secret manager etc.
+
+      - Route53 : - Creates DNS record(using certificate internal name)
+                   - from browser access app using internal name/DNS name
+                   - Eg : https://myapp.apps.{awsAccount}.net
+                   - RoutingPolicy : SImple(single region)
+                   -  RoutingPolicy : FAILOVER(multi region)
+
+      - NLB     : It distributes traffic based on network connections(TCP,UDP,TLS traffic)
+      - ALB     : It handles incoming app HTTP and HTTPS request/traffic.
+                  - URL path, Hostname, HTTP headers, HTTP methods,Query string
+
+
+
+
+ECS (Elastic container service) - Part of app deployment--under ecsservice-> task
+-----------------------------------------------------------
+Instead of manually managing each application process on a server, ECS manages container deployment and orchestration.
+
+1) Create a Docker image of your application.
+2) Push the image to Amazon ECR (Elastic Container Registry).
+3) Create an ECS cluster.
+4) Create a task definition.
+5) Create an ECS service.
+6) ECS runs and manages your application containers.
+7) ECS can manage container placement, scaling and recovery.
+
+
+image_details:
+    app_image/custom image
+
+App_listener :
+      - port: 8080
+      -  protocol :http
+Listener :
+      - port :443
+      - Heath_check_url : /actuator
+      - Path pattern : /api's in app
+      - hostHeader/international - certificate inter name
+
+task/service details - how many task's
+egress rule :
+  - 0.0.0.0/0
+
+
+
+--------Note-------
+1) dynamic/overlay deployment - dynamic image
+2) Blue-green deployment
+3) NextGen deployment
+4) ECS model version current: 1.31.1
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+
+Requirement                        AWS                          GCP
+--------------------------------------------------------------------------
+
+- Virtual machine                 EC2                         Compute Engine
+
+- Launched  year                  2006                         2011
+
+- Object storage                  S3                          Cloud Storage
+
+- Managed SQL database           RDS                          Cloud SQL
+
+- Serverless functions          Lambda                        Cloud Run functions
+
+- Kubernetes                     EKS                           GKE
+
+- Virtual network                 VPC                          VPC
+
+- Monitoring                   CloudWatch                      Cloud Monitoring
+
+- Data warehouse               Redshift                        BigQuery
+
+- Security                     IAM, KMS, Secret manager       IAM, KMS, secret manager
+
+- Use                        - Wide range of infrastructure    - BigData, Datalake,Datawarehouse and AI
+                               services
+
+- E-commerce,Kubernate             Yes                                Yes
+
+
